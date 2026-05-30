@@ -1,0 +1,48 @@
+package com.seongho.workpay.service;
+
+import com.seongho.workpay.dto.LoginRequestDto;
+import com.seongho.workpay.dto.LoginResponseDto;
+import com.seongho.workpay.dto.SignupRequestDto;
+import com.seongho.workpay.dto.SignupResponseDto;
+import com.seongho.workpay.entity.Member;
+import com.seongho.workpay.exception.DuplicateLoginIdException;
+import com.seongho.workpay.repository.MemberRepository;
+import com.seongho.workpay.security.JwtProvider;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Objects;
+
+@Service
+@RequiredArgsConstructor
+public class AuthService {
+    private final MemberRepository memberRepository;
+    private final JwtProvider jwtProvider;
+
+    @Transactional
+    public SignupResponseDto signup(SignupRequestDto requestDto){
+        if(memberRepository.existsByLoginId(requestDto.getLoginId())){
+            throw new DuplicateLoginIdException();
+        }
+        Member m = new Member(requestDto.getLoginId(), requestDto.getPassword(), requestDto.getName(), requestDto.getEmail(), requestDto.getPhoneNumber(), requestDto.getBirthDate());
+        memberRepository.save(m);
+        return new SignupResponseDto(m.getName());
+    }
+
+    @Transactional
+    public LoginResponseDto login(LoginRequestDto requestDto) {
+        Member member = memberRepository.findByLoginId(requestDto.getLoginId())
+                .orElseThrow(() -> new IllegalArgumentException("아이디 또는 비밀번호가 일치하지 않습니다."));
+
+        if (!member.getPassword().equals(requestDto.getPassword())) {
+            throw new IllegalArgumentException("아이디 또는 비밀번호가 일치하지 않습니다.");
+        }
+
+        String accessToken = jwtProvider.createToken(member.getId(), member.getLoginId());
+
+        return new LoginResponseDto(accessToken, member.getName());
+    }
+}
+
+

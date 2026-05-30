@@ -1,6 +1,7 @@
 package com.seongho.workpay.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -48,4 +49,11 @@ public class Member {
         this.createdAt = LocalDateTime.now();
     }
 
+    public void changeEmail(String email){
+        this.email = email;
+    }
+
+    public void changePhoneNumber(String phoneNumber){
+        this.phoneNumber = phoneNumber;
+    }
 }
