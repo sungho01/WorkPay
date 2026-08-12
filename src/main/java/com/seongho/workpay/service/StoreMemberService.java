@@ -29,7 +29,7 @@ public class StoreMemberService {
 
     private StoreMember validateOwnerAndWorker(Long ownerId, Long storeMemberId, Long storeId){
         StoreMember owner = storeMemberRepository.findByMember_IdAndStore_Id(ownerId, storeId).orElseThrow(() -> new IllegalArgumentException("해당 매장에 대한 접근 권한이 없습니다."));
-        StoreMember worker = storeMemberRepository.findByIdAndStore_Id(storeMemberId, storeId).orElseThrow(() -> new IllegalArgumentException("해당 매장에 대한 접근 권한이 없습니다."));
+        StoreMember worker = storeMemberRepository.findByIdAndStore_Id(storeMemberId, storeId).orElseThrow(() -> new IllegalArgumentException("해당 매장 직원이 아닙니다."));
 
         if (owner.getRole() != StoreMemberRole.OWNER) {
             throw new IllegalArgumentException("매장 관리자만 조회할 수 있습니다.");

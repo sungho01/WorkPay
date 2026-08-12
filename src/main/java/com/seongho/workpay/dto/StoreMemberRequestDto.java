@@ -10,6 +10,6 @@ public class StoreMemberRequestDto {
 
     private Integer hourlyWage;
 
-    public StoreMemberRequestDto() {};
+    public StoreMemberRequestDto() {}
 
 }

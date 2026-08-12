@@ -47,7 +47,7 @@ public class StoreService {
                 requestDto.getAddress(),
                 requestDto.getPhoneNumber(),
                 requestDto.getBusinessNumber(),
-                requestDto.getToleranceMinutes()
+                requestDto.getPayDay()
         );
         storeRepository.save(store);
 

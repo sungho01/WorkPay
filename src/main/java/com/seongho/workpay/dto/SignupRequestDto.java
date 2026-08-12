@@ -30,6 +30,6 @@ public class SignupRequestDto {
     @NotNull(message = "생년월일을 입력해주세요")
     private LocalDate birthDate;
 
-    public SignupRequestDto() {};
+    public SignupRequestDto() {}
 
 }

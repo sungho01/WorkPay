@@ -1,10 +1,12 @@
 package com.seongho.workpay.dto;
 
-import jakarta.persistence.Column;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 
-import java.time.LocalDateTime;
 
 @Getter
 public class StoreRequestDto {
@@ -18,7 +20,10 @@ public class StoreRequestDto {
     private String phoneNumber;
     private String businessNumber;
 
-    private Integer toleranceMinutes;
+    @NotNull(message =  "월급날을 입력해주세요.")
+    @Min(1)
+    @Max(31)
+    private Integer payDay;
 
-    public StoreRequestDto() {};
+    public StoreRequestDto() {}
 }
