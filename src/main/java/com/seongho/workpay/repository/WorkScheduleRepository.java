@@ -4,6 +4,7 @@ import com.seongho.workpay.entity.WorkSchedule;
 import com.seongho.workpay.type.StoreMemberRole;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.time.DayOfWeek;
 import java.util.List;
 import java.util.Optional;
 
@@ -26,5 +27,9 @@ public interface WorkScheduleRepository extends JpaRepository<WorkSchedule, Long
             Long scheduleId,
             Long storeId,
             Long memberId
+    );
+    Optional<WorkSchedule> findByIdAndStoreMember_Id(
+            Long workScheduleId,
+            Long storeMemberId
     );
 }
