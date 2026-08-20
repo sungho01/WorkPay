@@ -43,10 +43,21 @@ public class StoreMemberService {
 
     @Transactional
     public StoreMemberResponseDto joinWorker(Long memberId, StoreMemberRequestDto requestDto){
-        Member member = memberRepository.findById(memberId).orElseThrow(() -> new IllegalArgumentException("회원 정보를 찾을 수 없습니다."));
-        Store store = storeRepository.findByInviteCode(requestDto.getInviteCode()).orElseThrow(()->new IllegalArgumentException("잘못된 초대 코드입니다.."));
+        Member member = memberRepository.findById(memberId)
+                .orElseThrow(() -> new IllegalArgumentException("회원 정보를 찾을 수 없습니다."));
 
-        StoreMember worker = StoreMember.createWorkerPending(store, member, minimumHourlyWage);
+        Store store = storeRepository.findByInviteCode(requestDto.getInviteCode())
+                .orElseThrow(() -> new IllegalArgumentException("잘못된 초대 코드입니다."));
+
+        if (storeMemberRepository.findByMember_IdAndStore_Id(memberId, store.getId()).isPresent()) {
+            throw new IllegalArgumentException("이미 참여한 매장입니다.");
+        }
+
+        if (requestDto.getHourlyWage() == null || requestDto.getHourlyWage() < minimumHourlyWage) {
+            throw new IllegalArgumentException("시급은 최저시급 이상이어야 합니다.");
+        }
+
+        StoreMember worker = StoreMember.createWorkerPending(store, member, requestDto.getHourlyWage());
         storeMemberRepository.save(worker);
 
         return new StoreMemberResponseDto(worker.getStore().getName(), worker.getStatus());

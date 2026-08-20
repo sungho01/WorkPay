@@ -54,6 +54,6 @@ public class StoreService {
         StoreMember storeOwner = StoreMember.createOwner(store, owner);
         storeMemberRepository.save(storeOwner);
 
-        return new StoreResponseDto(store.getName(), store.getInviteCode());
+        return new StoreResponseDto(store.getId(), store.getName(), store.getInviteCode());
     }
 }

@@ -9,10 +9,13 @@ import java.time.LocalTime;
 public class ApproveAttendanceRequestDto {
 
     @NotNull(message = "승인할 시간을 입력해주세요.")
-    LocalTime approvedStartTime;
+    private LocalTime approvedStartTime;
     @NotNull(message = "승인할 시간을 입력해주세요.")
-    LocalTime approvedEndTime;
-    String approvalComment;
+    private LocalTime approvedEndTime;
+
+    private Integer approvedBreakMinutes;
+    private String approvalComment;
+
 
     public ApproveAttendanceRequestDto() {}
 }

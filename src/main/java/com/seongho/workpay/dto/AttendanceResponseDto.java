@@ -19,6 +19,7 @@ public class AttendanceResponseDto {
     private LocalDateTime actualClockOutTime;
     private LocalTime approvedStartTime;
     private LocalTime approvedEndTime;
+    private Integer approvedBreakMinutes;
     private AttendanceStatus status;
     private AttendanceJudgment judgment;
     private String rejectReason;
@@ -36,6 +37,7 @@ public class AttendanceResponseDto {
 
         this.approvedStartTime = attendance.getApprovedStartTime();
         this.approvedEndTime = attendance.getApprovedEndTime();
+        this.approvedBreakMinutes = attendance.getApprovedBreakMinutes();
 
         this.status = attendance.getStatus();
         this.judgment = attendance.getJudgment();

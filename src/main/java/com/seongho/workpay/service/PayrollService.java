@@ -60,6 +60,9 @@ public class PayrollService {
             }
 
             long workMinutes = Duration.between(start, end).toMinutes();
+            if(attendance.getApprovedBreakMinutes() != null){
+                workMinutes -= attendance.getApprovedBreakMinutes();
+            }
 
             workMinutesMap.put(
                     storeMemberId,
@@ -113,7 +116,13 @@ public class PayrollService {
                 end = end.plusDays(1);
             }
 
-            totalWorkMinutes += Duration.between(start, end).toMinutes();
+            long workMinutes = Duration.between(start, end).toMinutes();
+
+            if(attendance.getApprovedBreakMinutes() != null){
+                workMinutes -= attendance.getApprovedBreakMinutes();
+            }
+
+            totalWorkMinutes += workMinutes;
         }
 
 

@@ -5,10 +5,10 @@ import lombok.Getter;
 
 @Getter
 public class PendingStoreMemberResponseDto {
-    Long storeMemberid;
-    String memberName;
-    String phoneNumber;
-    StoreMemberStatus status;
+    private Long storeMemberid;
+    private String memberName;
+    private String phoneNumber;
+    private StoreMemberStatus status;
 
     public PendingStoreMemberResponseDto(Long storeMemberid, String memberName, String phoneNumber, StoreMemberStatus status){
         this.storeMemberid = storeMemberid;

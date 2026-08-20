@@ -14,4 +14,10 @@ public class LoginRequestDto {
 
     public LoginRequestDto() {}
 
+    // 객체 생성 편의를 위한 생성자
+    public LoginRequestDto(String loginId, String password) {
+        this.loginId = loginId;
+        this.password = password;
+    }
+
 }

@@ -38,7 +38,7 @@ public class Attendance {
 
     private LocalTime approvedStartTime;
     private LocalTime approvedEndTime;
-
+    private Integer approvedBreakMinutes;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -73,7 +73,7 @@ public class Attendance {
         this.judgment = judgment;
     }
 
-    public void approve(LocalTime approvedStartTime, LocalTime approvedEndTime, String approvalComment){
+    public void approve(LocalTime approvedStartTime, LocalTime approvedEndTime, Integer approvedBreakMinutes, String approvalComment){
         if (this.status != AttendanceStatus.PENDING_APPROVAL) {
             throw new IllegalStateException("승인 대기 상태의 출퇴근 기록만 승인할 수 있습니다.");
         }
@@ -81,12 +81,28 @@ public class Attendance {
         LocalTime actualStartTime = this.actualClockInTime.toLocalTime().truncatedTo(ChronoUnit.MINUTES);
         LocalTime actualEndTime = this.actualClockOutTime.toLocalTime().truncatedTo(ChronoUnit.MINUTES);
 
+        int defaultBreakMinutes = 0;
+
+        if (this.workSchedule != null && this.workSchedule.getBreakMinutes() != null) {
+            defaultBreakMinutes = this.workSchedule.getBreakMinutes();
+        }
+
+        int finalApprovedBreakMinutes;
+
+        if (approvedBreakMinutes != null) {
+            finalApprovedBreakMinutes = approvedBreakMinutes;
+        } else {
+            finalApprovedBreakMinutes = defaultBreakMinutes;
+        }
+
         this.approvedStartTime = approvedStartTime;
         this.approvedEndTime = approvedEndTime;
+        this.approvedBreakMinutes = finalApprovedBreakMinutes;
 
         this.modifiedByOwner =
                 !actualStartTime.equals(approvedStartTime)
-                        || !actualEndTime.equals(approvedEndTime);
+                        || !actualEndTime.equals(approvedEndTime)
+                        || defaultBreakMinutes != finalApprovedBreakMinutes;
 
         this.status = AttendanceStatus.APPROVED;
         this.approvalComment = approvalComment;

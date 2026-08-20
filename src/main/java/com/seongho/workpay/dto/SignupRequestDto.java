@@ -1,6 +1,5 @@
 package com.seongho.workpay.dto;
 
-import jakarta.persistence.Column;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -17,7 +16,7 @@ public class SignupRequestDto {
     @NotBlank(message = "비밀번호를 입력해주세요.")
     private String password;
 
-    @NotBlank(message = "이름울 입력해주세요.")
+    @NotBlank(message = "이름을 입력해주세요.")
     private String name;
 
     @NotBlank(message = "이메일을 입력해주세요.")
@@ -31,5 +30,16 @@ public class SignupRequestDto {
     private LocalDate birthDate;
 
     public SignupRequestDto() {}
+
+
+    // 객체 생성 편의를 위한 생성자
+    public SignupRequestDto(String loginId, String password, String name, String email, String phoneNumber, LocalDate birthDate) {
+        this.loginId = loginId;
+        this.password = password;
+        this.name = name;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+        this.birthDate = birthDate;
+    }
 
 }

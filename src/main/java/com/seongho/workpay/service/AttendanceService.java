@@ -118,7 +118,7 @@ public class AttendanceService {
 
         Attendance attendance = attendanceRepository.findByIdAndStoreMember_Store_Id(attendanceId, storeId).orElseThrow(() -> new IllegalArgumentException("해당 매장의 출퇴근 기록이 아닙니다."));
 
-        attendance.approve(requestDto.getApprovedStartTime(), requestDto.getApprovedEndTime(), requestDto.getApprovalComment());
+        attendance.approve(requestDto.getApprovedStartTime(), requestDto.getApprovedEndTime(), requestDto.getApprovedBreakMinutes(), requestDto.getApprovalComment());
 
         return new MessageResponseDto("승인 완료되었습니다.");
     }

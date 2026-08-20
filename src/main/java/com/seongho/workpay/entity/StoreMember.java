@@ -8,6 +8,15 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 @Entity
+@Table(
+        name = "store_member",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_store_member_member_store",
+                        columnNames = {"member_id", "store_id"}
+                )
+        }
+)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class StoreMember {
